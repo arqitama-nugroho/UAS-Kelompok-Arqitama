@@ -1,0 +1,25 @@
+[2026-12-12 12:04:43] [STEP  ] === Run main.bash ===
+[2026-12-12 12:04:43] [CMD   ] bash /home/kimi/source/main.bash
+[2026-12-12 12:04:43] [STEP  ] === Start main workflow in /home/kimi/work ===
+[2026-12-12 12:04:43] [OK    ] main.bash completed
+[2026-12-12 12:04:43] [OUT   ] [2026-12-12 12:04:43] [STEP  ] === Start main workflow in /home/kimi/work ===
+[2026-12-12 12:04:43] [OUT   ] backup:
+[2026-12-12 12:04:43] [OUT   ] total 5.1M
+[2026-12-12 12:04:43] [OUT   ] -rw-r--r-- 1 root root 5.1M Dec 12 12:04 payload_backup.tar.gz
+[2026-12-12 12:04:43] [OUT   ] 
+[2026-12-12 12:04:43] [OUT   ] quarantine:
+[2026-12-12 12:04:43] [OUT   ] total 0
+[2026-12-12 12:04:43] [OUT   ] 
+[2026-12-12 12:04:43] [OUT   ] recovery:
+[2026-12-12 12:04:43] [OUT   ] total 5.0M
+[2026-12-12 12:04:43] [OUT   ] -rw-r--r-- 1 root root 5.0M Dec 12 12:04 payload.bin
+[2026-12-12 12:04:43] [OUT   ] [2026-12-12 12:04:43] [OK    ] main.bash completed
+[2026-12-12 12:04:43] [OK    ] succeeded
+[2026-12-12 12:04:43] [STEP  ] === Run checker.bash ===
+[2026-12-12 12:04:43] [CMD   ] bash /home/kimi/source/checker.bash
+[2026-12-12 12:04:43] [STEP  ] === Verify backup and recovered payload ===
+[2026-12-12 12:04:43] [OUT   ] [2026-12-12 12:04:43] [STEP  ] === Verify backup and recovered payload ===
+[2026-12-12 12:04:43] [OUT   ] hash1=989e3920f756f6f4f6e93b9c5d938c13ac8b0f0b52d4f9aafdf47899eeb06d0f
+[2026-12-12 12:04:43] [OUT   ] hash2=989e3920f756f6f4f6e93b9c5d938c13ac8b0f0b52d4f9aafdf47899eeb06d0f
+[2026-12-12 12:04:43] [OUT   ] COCOK
+[2026-12-12 12:04:43] [OK    ] succeeded

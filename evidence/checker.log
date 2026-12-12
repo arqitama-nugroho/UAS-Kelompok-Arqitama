@@ -1,0 +1,4 @@
+[2026-12-12 12:04:43] [STEP  ] === Verify backup and recovered payload ===
+hash1=989e3920f756f6f4f6e93b9c5d938c13ac8b0f0b52d4f9aafdf47899eeb06d0f
+hash2=989e3920f756f6f4f6e93b9c5d938c13ac8b0f0b52d4f9aafdf47899eeb06d0f
+COCOK

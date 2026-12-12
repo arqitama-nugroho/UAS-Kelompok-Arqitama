@@ -1,0 +1,12 @@
+[2026-12-12 12:04:43] [STEP  ] === Start main workflow in /home/kimi/work ===
+backup:
+total 5.1M
+-rw-r--r-- 1 root root 5.1M Dec 12 12:04 payload_backup.tar.gz
+
+quarantine:
+total 0
+
+recovery:
+total 5.0M
+-rw-r--r-- 1 root root 5.0M Dec 12 12:04 payload.bin
+[2026-12-12 12:04:43] [OK    ] main.bash completed
