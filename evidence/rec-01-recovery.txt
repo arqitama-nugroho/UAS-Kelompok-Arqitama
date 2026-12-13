@@ -1,0 +1,20 @@
+REC-01: generate backup, remove recovered copy, restore from backup, then verify.
+[2026-12-12 12:53:51] [STEP  ] === Start main workflow in /tmp/rec-01 ===
+backup:
+total 5.1M
+-rw-r--r-- 1 root root 5.1M Dec 12 12:53 payload_backup.tar.gz
+
+quarantine:
+total 0
+
+recovery:
+total 5.0M
+-rw-r--r-- 1 root root 5.0M Dec 12 12:53 payload.bin
+[2026-12-12 12:53:51] [OK    ] main.bash completed
+main_exit_status=0
+restore_exit_status=0
+[2026-12-12 12:53:51] [STEP  ] === Verify backup and recovered payload ===
+hash1=25cbcb4a57add020bc00b3eee5f1eb3ad2a83af02fb7afe3523165cae6d925ae
+hash2=25cbcb4a57add020bc00b3eee5f1eb3ad2a83af02fb7afe3523165cae6d925ae
+checker_exit_status=0
+COCOK

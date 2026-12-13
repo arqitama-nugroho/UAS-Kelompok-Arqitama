@@ -1,0 +1,6 @@
+[2026-12-12 12:53:51] [STEP  ] === Verify backup and recovered payload ===
+
+gzip: stdin: not in gzip format
+tar: Child returned status 1
+tar: Error is not recoverable: exiting now
+checker_exit_status=2

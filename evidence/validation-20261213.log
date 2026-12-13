@@ -1,0 +1,35 @@
+Validation run: 2026-12-13 22:11:13 +07:00
+=== Integrated test-run ===
+[2026-12-13 15:11:14] [STEP  ] === Run main.bash ===
+[2026-12-13 15:11:14] [CMD   ] bash /home/kimi/source/main.bash
+[2026-12-13 15:11:14] [OUT   ] [2026-12-13 15:11:14] [STEP  ] === Start main workflow in /tmp/validation-work ===
+[2026-12-13 15:11:14] [OUT   ] backup:
+[2026-12-13 15:11:14] [OUT   ] total 5.1M
+[2026-12-13 15:11:14] [OUT   ] -rw-r--r-- 1 root root 5.1M Dec 13 15:11 payload_backup.tar.gz
+[2026-12-13 15:11:14] [OUT   ] 
+[2026-12-13 15:11:14] [OUT   ] quarantine:
+[2026-12-13 15:11:14] [OUT   ] total 0
+[2026-12-13 15:11:14] [OUT   ] 
+[2026-12-13 15:11:14] [OUT   ] recovery:
+[2026-12-13 15:11:14] [OUT   ] total 5.0M
+[2026-12-13 15:11:14] [OUT   ] -rw-r--r-- 1 root root 5.0M Dec 13 15:11 payload.bin
+[2026-12-13 15:11:14] [OUT   ] [2026-12-13 15:11:14] [OK    ] main.bash completed
+[2026-12-13 15:11:14] [OK    ] succeeded
+[2026-12-13 15:11:14] [STEP  ] === Run checker.bash ===
+[2026-12-13 15:11:14] [CMD   ] bash /home/kimi/source/checker.bash
+[2026-12-13 15:11:15] [OUT   ] [2026-12-13 15:11:14] [STEP  ] === Verify backup and recovered payload ===
+[2026-12-13 15:11:15] [OUT   ] hash1=399f89dc58e688dcb61f58195f4978420729f2bf4fd90b410bf213ec8d82be9b
+[2026-12-13 15:11:15] [OUT   ] hash2=399f89dc58e688dcb61f58195f4978420729f2bf4fd90b410bf213ec8d82be9b
+[2026-12-13 15:11:15] [OUT   ] COCOK
+[2026-12-13 15:11:15] [OK    ] succeeded
+test_run_exit_status=0
+=== M1-02 non-directory RUN_DIR ===
+main_exit_status=1
+mkdir: cannot create directory '/tmp/validation-m1/not-a-directory': File exists
+=== M2-02 invalid backup archive ===
+[2026-12-13 15:11:15] [STEP  ] === Verify backup and recovered payload ===
+
+gzip: stdin: not in gzip format
+tar: Child returned status 1
+tar: Error is not recoverable: exiting now
+checker_exit_status=2

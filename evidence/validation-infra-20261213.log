@@ -1,0 +1,60 @@
+Infrastructure validation: 2026-12-13 22:19:34 +07:00
+=== Validate existing published SSH endpoint ===
+22/tcp -> 0.0.0.0:2222
+22/tcp -> [::]:2222
+host_2222_tcp_reachable=True
+3115cbc84eec2d36be3ff1042fb144a36e8aadb937b8bd52750a3ad99cb9e1dc
+resource_limits=NanoCpus=1000000000 Memory=536870912
+validation_port=22/tcp -> 127.0.0.1:2223
+validation_port_reachable=True
+=== AKS-01 allowed SSH and permission checks ===
+HOME_AND_EVIDENCE_WRITABLE_ROOT_DENIED
+allowed_ssh_exit_status=0
+=== AKS-02 unknown-user SSH rejection ===
+no-such-validation-user@127.0.0.1: Permission denied (publickey,password).
+denied_ssh_exit_status=255
+=== PER-01 first run and persistence markers ===
+[2026-12-13 15:19:40] [STEP  ] === Run main.bash ===
+[2026-12-13 15:19:40] [CMD   ] bash /home/kimi/source/main.bash
+[2026-12-13 15:19:41] [OUT   ] [2026-12-13 15:19:41] [STEP  ] === Start main workflow in /home/kimi/work ===
+[2026-12-13 15:19:41] [OUT   ] backup:
+[2026-12-13 15:19:41] [OUT   ] total 5.1M
+[2026-12-13 15:19:41] [OUT   ] -rw-r--r-- 1 root root 5.1M Dec 13 15:19 payload_backup.tar.gz
+[2026-12-13 15:19:41] [OUT   ] 
+[2026-12-13 15:19:41] [OUT   ] quarantine:
+[2026-12-13 15:19:41] [OUT   ] total 0
+[2026-12-13 15:19:41] [OUT   ] 
+[2026-12-13 15:19:41] [OUT   ] recovery:
+[2026-12-13 15:19:41] [OUT   ] total 5.0M
+[2026-12-13 15:19:41] [OUT   ] -rw-r--r-- 1 root root 5.0M Dec 13 15:19 payload.bin
+[2026-12-13 15:19:41] [OUT   ] [2026-12-13 15:19:41] [OK    ] main.bash completed
+[2026-12-13 15:19:41] [OK    ] succeeded
+[2026-12-13 15:19:41] [STEP  ] === Run checker.bash ===
+[2026-12-13 15:19:41] [CMD   ] bash /home/kimi/source/checker.bash
+[2026-12-13 15:19:41] [OUT   ] [2026-12-13 15:19:41] [STEP  ] === Verify backup and recovered payload ===
+[2026-12-13 15:19:41] [OUT   ] hash1=fd0758310a0192961b73974fcb97f6b83d809c78bd5246558a2923e599feaac9
+[2026-12-13 15:19:41] [OUT   ] hash2=fd0758310a0192961b73974fcb97f6b83d809c78bd5246558a2923e599feaac9
+[2026-12-13 15:19:41] [OUT   ] COCOK
+[2026-12-13 15:19:41] [OK    ] succeeded
+initial_test_run_exit_status=0
+255703f871486907cb7a6c85388489e0e2f3ba54d8714960e2e3e1c8f333d664  /home/kimi/work/persist-marker
+host_key_before_recreate=256 SHA256:EyGH1UmQOyDgvfocFP9U73/62MZuVAZg1/x9DNCxh8M root@buildkitsandbox (ED25519)
+=== RES-01 resource and MON-01 stats/log observation ===
+CPU=0.00% MEM=10.87MiB / 512MiB
+Server listening on 0.0.0.0 port 22.
+Server listening on :: port 22.
+Connection closed by 172.17.0.1 port 44498
+Accepted publickey for probeuser from 172.17.0.1 port 42512 ssh2: ED25519 SHA256:OXSw4DtKVMkAtmexU/ICCaWSUwmE/cC9pabRbj4PPp0
+Invalid user no-such-validation-user from 172.17.0.1 port 42522
+Connection closed by invalid user no-such-validation-user 172.17.0.1 port 42522 [preauth]
+=== Recreate container with same named volumes ===
+ee84d7381e6a0bde3a1274fd0a7bf1a78b190d443daa8fd15f377c12619f8440
+255703f871486907cb7a6c85388489e0e2f3ba54d8714960e2e3e1c8f333d664  /home/kimi/work/persist-marker
+work_payload_persisted=yes
+host_key_after_recreate=256 SHA256:EyGH1UmQOyDgvfocFP9U73/62MZuVAZg1/x9DNCxh8M root@buildkitsandbox (ED25519)
+resource_limits_after_recreate=NanoCpus=1000000000 Memory=536870912
+CPU=0.00% MEM=3.387MiB / 512MiB
+Server listening on 0.0.0.0 port 22.
+Server listening on :: port 22.
+=== Results ===
+AKS-01=PASS; AKS-02=PASS (rejected as expected); PER-01=PASS; NET-01=PASS; RES-01=PASS; MON-01=PASS
